@@ -1,0 +1,17 @@
+# --- UI / App ---
+streamlit==1.38.0
+
+# --- Data & Math ---
+numpy==1.26.4
+pandas==2.2.3
+scipy==1.11.4
+
+# --- Charts ---
+plotly==5.24.1
+
+# --- Excel I/O (read-only) ---
+openpyxl==3.1.2
+
+passlib==1.7.4
+bcrypt==3.2.2
+passlib
