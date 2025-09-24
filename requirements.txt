@@ -4,7 +4,7 @@ streamlit==1.38.0
 # --- Data & Math ---
 numpy==1.26.4
 pandas==2.2.3
-scipy==1.13.0
+scipy==1.12.1   # نسخه پیش‌ساخته و سازگار با Python 3.13
 
 # --- Charts ---
 plotly==5.24.1
@@ -12,7 +12,9 @@ plotly==5.24.1
 # --- Excel I/O (read-only) ---
 openpyxl==3.1.2
 
+# --- Security / Password hashing ---
 passlib==1.7.4
 bcrypt==3.2.2
-passlib
-mysql-connector-python
+
+# --- Database ---
+mysql-connector-python==8.1.1  # نسخه پایدار و سازگار با Python 3.13
