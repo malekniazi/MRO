@@ -14,3 +14,9 @@ pip install --only-binary=:all: numpy==1.26.4
 pip install -r requirements-win-py312.txt
 
 python -m streamlit run app.py
+
+
+
+git add .
+git commit -m "Add mysql-connector-python to requirements"
+git push
