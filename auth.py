@@ -19,12 +19,32 @@ USERS_PATH = os.path.join("secrets", "users.json")
 # --------- Core user store helpers ---------
 def _load_users():
     users = _load_users_from_secrets()
-    if users:  # اگر secrets وجود داشت، همونو استفاده کن
+    if users:
         return users
     if not os.path.exists(USERS_PATH):
         return []
     with open(USERS_PATH, "r", encoding="utf-8") as f:
         return json.load(f)
+
+    
+def _load_users_from_secrets():
+    try:
+        sec = st.secrets.get("users", None)
+        if sec:
+            return list(sec)          # [[users]] در secrets.toml
+        js = st.secrets.get("USERS_JSON", "")
+        if js:
+            return json.loads(js)     # JSON رشته‌ای
+    except Exception:
+        pass
+    return []
+
+def _secrets_mode():
+    try:
+        return bool(st.secrets.get("users") or st.secrets.get("USERS_JSON"))
+    except Exception:
+        return False
+
 
 
 def _save_users(users: list[dict]):
