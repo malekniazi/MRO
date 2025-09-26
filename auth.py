@@ -2,15 +2,30 @@
 import os, json, time
 import streamlit as st
 from passlib.hash import bcrypt
+def _load_users_from_secrets():
+    try:
+        sec = st.secrets.get("users", None)
+        if sec:
+            return list(sec)  # اگر [[users]] در secrets.toml باشه
+        js = st.secrets.get("USERS_JSON", "")
+        if js:
+            return json.loads(js)
+    except Exception:
+        pass
+    return []
 
 USERS_PATH = os.path.join("secrets", "users.json")
 
 # --------- Core user store helpers ---------
 def _load_users():
+    users = _load_users_from_secrets()
+    if users:  # اگر secrets وجود داشت، همونو استفاده کن
+        return users
     if not os.path.exists(USERS_PATH):
         return []
     with open(USERS_PATH, "r", encoding="utf-8") as f:
         return json.load(f)
+
 
 def _save_users(users: list[dict]):
     os.makedirs("secrets", exist_ok=True)
