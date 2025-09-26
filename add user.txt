@@ -1,0 +1,39 @@
+راهنمای سریع ساخت/مدیریت کاربر
+1) ساخت هشِ پسورد در لوکال
+python add_user.py <username>
+
+
+Full name و Role (admin یا user) را بده.
+
+پسورد را وارد کن.
+
+هش ساخته‌شده در secrets/users.json ذخیره می‌شود. آن را باز کن و مقدار pwd_hash را کپی کن.
+
+2) افزودن کاربر به Secrets (لوکال/Cloud)
+
+الگوی TOML در .streamlit/secrets.toml:
+
+[[users]]
+username = "USERNAME"
+full_name = "FULL NAME"
+role = "admin"   # یا "user"
+pwd_hash = "$2b$12$...هش کپی‌شده..."
+disabled = false
+
+
+روی Cloud: در داشبورد Streamlit → پروژه → Settings → Secrets همین بلوک را پیست و Save کن.
+(یا از الگوی JSON رشته‌ای استفاده کن: USERS_JSON = '''[ {...} ]''')
+
+3) ری‌استارت و تست
+
+اپ را Restart/Rerun کن.
+
+با username و همان پسوردی که برایش هش ساخته‌ای وارد شو.
+
+عملیات معمول
+
+تغییر پسورد: دوباره python add_user.py <username> اجرا کن → pwd_hash جدید را جایگزین کن → Restart.
+
+غیرفعال‌کردن کاربر: در secrets مقدار disabled = true.
+
+تغییر نقش: role = "admin" یا "user" را ویرایش کن.
