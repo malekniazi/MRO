@@ -1,10 +1,13 @@
-# secrets & creds
-secrets/
-
-# Python virtual env
+# Python virtual env & caches
 .venv/
 __pycache__/
 *.pyc
+.env
 
-# Streamlit caches
-.streamlit/
+# Local databases & temp
+*.db
+secrets/
+
+# Streamlit
+.streamlit/secrets.toml
+# (پوشه .streamlit را ایگنور نکن؛ ممکنه config.toml لازم شود)
